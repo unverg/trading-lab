@@ -6,13 +6,13 @@ def signal(price, ema):
     else:
         return "цена ниже EMA"
 
-def count_above(closes, level):
+def count_below(closes, level):
     count = 0
     for close in closes:
-        if close > level:
+        if close < level:
             count = count + 1
     return count
 
 daily_closes = [3700, 3720, 3680, 3750]
-result = count_above(daily_closes, 3700)
-print("Closes above level:", result)
+result = count_below(daily_closes, 3700)
+print("Closes below level:", result)
