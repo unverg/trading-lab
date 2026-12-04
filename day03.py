@@ -6,8 +6,11 @@ def signal(price, ema):
     else:
         return "цена ниже EMA"
 
-closes = [3620, 3690, 3700, 3750, 3790]
-ema = 3700
+closes = [3700, 3720, 3680, 3750]
+count = 0
 
 for close in closes:
-    print(close, signal(close, ema))
+    if close > 3700:
+        count = count + 1
+
+print(count)
